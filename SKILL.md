@@ -25,6 +25,7 @@ C:\Users\chris\Projects\logger.json
   "log": [
     {
       "date": "YYYY-MM-DD",
+      "time": "HH:MM:SS",
       "action": "Short action label",
       "detail": "One sentence describing what was done and any relevant outcome"
     }
@@ -51,6 +52,8 @@ are part of the same action.
 ## Writing a good entry
 
 **date** — today's date in `YYYY-MM-DD` format.
+
+**time** — current local time in 24-hour `HH:MM:SS` format. Historical entries created before `2026-12-28` only carry `date` and must remain untouched (append-only).
 
 **action** — a short label (3–6 words) that names what happened, e.g.:
 - `"Created project.json"`
@@ -79,8 +82,10 @@ path = r"C:\Users\chris\Projects\logger.json"
 with open(path) as f:
     data = json.load(f)
 
+now = datetime.datetime.now()
 data["log"].append({
-    "date": datetime.date.today().isoformat(),
+    "date": now.strftime("%Y-%m-%d"),
+    "time": now.strftime("%H:%M:%S"),
     "action": "Your action label",
     "detail": "Your detail sentence"
 })
@@ -94,7 +99,7 @@ Or use the Write tool directly if only one entry is being added.
 ## Relationship to project.json rules
 
 The `_rules` section of `project.json` states:
-> "Every change to this file must also be logged in logger.json with date, action, and detail"
+> "Every change to this file must also be logged in logger.json with date (YYYY-MM-DD), time (HH:MM:SS), action, and detail"
 
 This skill is the enforcement mechanism for that rule. When `project.json` changes, always
 log it before ending the turn.
