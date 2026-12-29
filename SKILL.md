@@ -26,6 +26,7 @@ C:\Users\chris\Projects\logger.json
     {
       "date": "YYYY-MM-DD",
       "time": "HH:MM:SS",
+      "agent": "Agent and model name",
       "action": "Short action label",
       "detail": "One sentence describing what was done and any relevant outcome"
     }
@@ -41,7 +42,7 @@ Log an entry for any of the following:
 
 - A file is created or deleted in the Projects workspace
 - `project.json` is modified (any field, including skill statuses or rules)
-- A skill is loaded, reviewed, skipped, or completed
+- A skill is reviewed or updated (not merely loaded for use)
 - A GitHub repo is cloned or added to `projects[]`
 - A research or analysis task is completed
 - A session ends with meaningful work done
@@ -54,6 +55,8 @@ are part of the same action.
 **date** — today's date in `YYYY-MM-DD` format.
 
 **time** — current local time in 24-hour `HH:MM:SS` format. Historical entries created before `2026-12-28` only carry `date` and must remain untouched (append-only).
+
+**agent** — the human-readable agent and model name, e.g. `"Claude Code (<model>)"`.
 
 **action** — a short label (3–6 words) that names what happened, e.g.:
 - `"Created project.json"`
@@ -86,6 +89,7 @@ now = datetime.datetime.now()
 data["log"].append({
     "date": now.strftime("%Y-%m-%d"),
     "time": now.strftime("%H:%M:%S"),
+    "agent": "Your agent and model name",
     "action": "Your action label",
     "detail": "Your detail sentence"
 })
@@ -94,12 +98,13 @@ with open(path, "w") as f:
     json.dump(data, f, indent=2)
 ```
 
-Or use the Write tool directly if only one entry is being added.
+Or insert the entry after the last one with a targeted edit. Don't rewrite the whole file by
+hand, since that risks dropping or altering earlier entries.
 
 ## Relationship to project.json rules
 
 The `_rules` section of `project.json` states:
-> "Every change to this file must also be logged in logger.json with date (YYYY-MM-DD), time (HH:MM:SS), action, and detail"
+> "Every change to this file must also be logged in logger.json with date (YYYY-MM-DD), time (HH:MM:SS, 24-hour local time), agent (human-readable agent/model name), action, and detail"
 
 This skill is the enforcement mechanism for that rule. When `project.json` changes, always
 log it before ending the turn.
