@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Logger Skill</title>
+<meta name="description" content="A Claude Code skill that keeps an append-only JSON log of the work done in a project workspace.">
+<style>
+  :root { --fg:#1f2328; --muted:#59636e; --bg:#fff; --panel:#f6f8fa; --border:#d1d9e0; --accent:#1f3864; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --panel:#161b22; --border:#30363d; --accent:#79a6ff; }
+  }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.6 -apple-system,"Segoe UI",Calibri,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 24px; }
+  h1 { color:var(--accent); font-size:1.8rem; line-height:1.25; margin:8px 0 12px; }
+  h2 { color:var(--accent); font-size:1.25rem; margin:36px 0 12px; }
+  a { color:var(--accent); }
+  .lead { font-size:1.1rem; }
+  .nav, footer { color:var(--muted); font-size:0.9rem; }
+  footer { border-top:1px solid var(--border); margin-top:40px; padding-top:16px; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; vertical-align:top; padding:8px 12px; border:1px solid var(--border); }
+  th { background:var(--panel); }
+  td.dot, th.dot { text-align:center; }
+  code { font-family:Consolas,"Cascadia Code",monospace; font-size:0.9em; background:var(--panel); padding:1px 4px; border-radius:3px; }
+  pre { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; }
+  li { margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="nav"><a href="https://christopherwhull.github.io/">All projects</a> &middot; <a href="https://github.com/christopherwhull/claude-logger-skill">GitHub repository</a></p>
+<main>
+<h1>Claude Logger Skill</h1>
+<p class="lead">A Claude Code skill that keeps a running record of what was done in a workspace, when, and by which AI agent.</p>
+<p>Claude adds one entry to <code>logger.json</code> for each meaningful action. Earlier entries are never changed or removed, so the log still makes sense months later.</p>
+<h2>What an entry looks like</h2>
+<pre><code>{
+  "date": "2026-12-28",
+  "time": "14:05:12",
+  "agent": "Claude Code (model name)",
+  "action": "Created project.json",
+  "detail": "Base workspace config created with owner info and GitHub profile"
+}</code></pre>
+<h2>What gets logged</h2>
+<ul>
+<li>A file is created or deleted in the workspace</li>
+<li><code>project.json</code> changes</li>
+<li>A skill is reviewed or updated</li>
+<li>A GitHub repo is cloned or added to the project list</li>
+<li>A research or analysis task is finished</li>
+<li>A session ends with meaningful work done</li>
+</ul>
+<h2>Install</h2>
+<pre><code>git clone https://github.com/christopherwhull/claude-logger-skill ~/.claude/skills/logger</code></pre>
+<p><strong>Then edit the paths.</strong> <code>SKILL.md</code> contains the author's own workspace path. Replace it with the location of your <code>logger.json</code>, and create that file if you don't have one:</p>
+<pre><code>{ "log": [] }</code></pre>
+<h2>How to use it</h2>
+<p>It runs by itself when work is done in the workspace. You can also say "log this" or "update the log".</p>
+<p>Full instructions: <a href="https://github.com/christopherwhull/claude-logger-skill/blob/master/SKILL.md">SKILL.md</a></p>
+</main>
+<footer>claude-logger-skill by Christopher Hull &middot; <a href="https://github.com/christopherwhull/claude-logger-skill">github.com/christopherwhull/claude-logger-skill</a></footer>
+</div>
+</body>
+</html>
