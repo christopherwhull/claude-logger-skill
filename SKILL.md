@@ -1,24 +1,40 @@
 ---
 name: logger
 description: >
-  Maintains the activity log at C:\Users\chris\Projects\logger.json. Use this skill
-  whenever work is done in the Projects workspace — creating files, modifying project.json,
+  Maintains the workspace activity log, logger.json (location set by the CLAUDE_LOGGER_FILE
+  environment variable). Use this skill whenever work is done in the workspace — creating files, modifying project.json,
   reviewing skills, adding projects, or completing any meaningful task. Always append a new
   log entry at the end of the session or after any significant action. Triggers on: "log this",
-  "update the log", "add to logger", any change to project.json or the Projects workspace,
+  "update the log", "add to logger", any change to project.json or the workspace,
   end of a work session, or whenever the rules in project.json say to log something.
 ---
 
 # Logger Skill
 
-Keeps `C:\Users\chris\Projects\logger.json` current so there is always a clear record of
+Keeps `logger.json` current so there is always a clear record of
 what was done, when, and why.
 
-## Log file location and format
+## Log file location
 
+The `CLAUDE_LOGGER_FILE` environment variable holds the full path to the log. If it is not
+set, use `logger.json` in the workspace root. If neither exists, ask the user where to keep
+the log, then create it with `{ "log": [] }`.
+
+Set the variable once, then restart the terminal, editor or agent:
+
+```powershell
+# Windows
+[Environment]::SetEnvironmentVariable("CLAUDE_LOGGER_FILE", "$HOME\Projects\logger.json", "User")
 ```
-C:\Users\chris\Projects\logger.json
+
+```bash
+# macOS or Linux: add to ~/.bashrc or ~/.zshrc
+export CLAUDE_LOGGER_FILE="$HOME/projects/logger.json"
 ```
+
+Never write the real path into this file, because it is published.
+
+## Log format
 
 ```json
 {
@@ -40,7 +56,7 @@ Always append to the existing `log` array — never overwrite or truncate it.
 
 Log an entry for any of the following:
 
-- A file is created or deleted in the Projects workspace
+- A file is created or deleted in the workspace
 - `project.json` is modified (any field, including skill statuses or rules)
 - A skill is reviewed or updated (not merely loaded for use)
 - A GitHub repo is cloned or added to `projects[]`
@@ -79,10 +95,10 @@ Read the current `logger.json`, append the new entry object to the `log` array, 
 the file back. Never reformat or reorder existing entries.
 
 ```python
-import json, datetime
+import datetime, json, os
 
-path = r"C:\Users\chris\Projects\logger.json"
-with open(path) as f:
+path = os.environ.get("CLAUDE_LOGGER_FILE", "logger.json")  # fallback: run from the workspace root
+with open(path, encoding="utf-8") as f:
     data = json.load(f)
 
 now = datetime.datetime.now()
@@ -94,8 +110,8 @@ data["log"].append({
     "detail": "Your detail sentence"
 })
 
-with open(path, "w") as f:
-    json.dump(data, f, indent=2)
+with open(path, "w", encoding="utf-8") as f:
+    json.dump(data, f, indent=2, ensure_ascii=False)
 ```
 
 Or insert the entry after the last one with a targeted edit. Don't rewrite the whole file by

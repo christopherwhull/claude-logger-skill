@@ -56,7 +56,12 @@
 </ul>
 <h2>Install</h2>
 <pre><code>git clone https://github.com/christopherwhull/claude-logger-skill ~/.claude/skills/logger</code></pre>
-<p><strong>Then edit the paths.</strong> <code>SKILL.md</code> contains the author's own workspace path. Replace it with the location of your <code>logger.json</code>, and create that file if you don't have one:</p>
+<h2>Set the log location</h2>
+<p>Put the full path to your log in the <code>CLAUDE_LOGGER_FILE</code> environment variable. You don't need to edit <code>SKILL.md</code>. On Windows, in PowerShell:</p>
+<pre><code>[Environment]::SetEnvironmentVariable("CLAUDE_LOGGER_FILE", "$HOME\Projects\logger.json", "User")</code></pre>
+<p>On macOS or Linux, add this to <code>~/.bashrc</code> or <code>~/.zshrc</code>:</p>
+<pre><code>export CLAUDE_LOGGER_FILE="$HOME/projects/logger.json"</code></pre>
+<p>Restart your terminal or editor afterwards. If the variable is not set, the skill uses <code>logger.json</code> in the workspace root. A new log file starts like this:</p>
 <pre><code>{ "log": [] }</code></pre>
 <h2>How to use it</h2>
 <p>It runs by itself when work is done in the workspace. You can also say "log this" or "update the log".</p>
